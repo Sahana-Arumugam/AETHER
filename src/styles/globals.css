@@ -1,0 +1,854 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600&family=Trajan+Pro:wght@400;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Uncial+Antiqua&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  
+  /* Royal Mystery & Liquid Magic Color Palette */
+  --background: linear-gradient(135deg, #2B0F3E 0%, #1a0a2e 50%, #2B0F3E 100%);
+  --background-solid: #2B0F3E;
+  --background-secondary: #4C2A6A;
+  --foreground: #F5EEDA;
+  --card: rgba(76, 42, 106, 0.8);
+  --card-foreground: #F5EEDA;
+  --popover: rgba(76, 42, 106, 0.95);
+  --popover-foreground: #F5EEDA;
+  
+  /* Liquid Gold Accents */
+  --primary: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  --primary-solid: #FFD700;
+  --primary-foreground: #2B0F3E;
+  --secondary: rgba(76, 42, 106, 0.6);
+  --secondary-foreground: #F5EEDA;
+  --muted: rgba(76, 42, 106, 0.4);
+  --muted-foreground: rgba(245, 238, 218, 0.7);
+  --accent: linear-gradient(135deg, #FFD700 0%, #DAA520 100%);
+  --accent-solid: #FFD700;
+  --accent-foreground: #2B0F3E;
+  
+  /* Royal Mystery Glow Colors */
+  --glow-purple: #4C2A6A;
+  --glow-blue: #6A5ACD;
+  --glow-gold: #FFD700;
+  --glow-green: #32CD32;
+  --liquid-gold: #FFD700;
+  --deep-amethyst: #2B0F3E;
+  --royal-purple: #4C2A6A;
+  --aged-parchment: #F5EEDA;
+  
+  --destructive: #DC143C;
+  --destructive-foreground: #F5EEDA;
+  --border: rgba(255, 215, 0, 0.3);
+  --input: rgba(76, 42, 106, 0.6);
+  --input-background: rgba(76, 42, 106, 0.4);
+  --switch-background: rgba(76, 42, 106, 0.5);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--glow-gold);
+  
+  /* Royal Mystery Gradients */
+  --nebula-gradient: radial-gradient(ellipse at center, rgba(76, 42, 106, 0.2) 0%, rgba(255, 215, 0, 0.05) 50%, transparent 100%);
+  --parchment-gradient: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(245, 238, 218, 0.05) 100%);
+  --aged-vellum-texture: 
+    radial-gradient(circle at 25% 25%, rgba(245, 238, 218, 0.02) 1px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(255, 215, 0, 0.01) 1px, transparent 2px),
+    linear-gradient(45deg, transparent 49%, rgba(245, 238, 218, 0.005) 50%, transparent 51%);
+  --starfield-texture:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 215, 0, 0.8), transparent),
+    radial-gradient(1px 1px at 40px 70px, rgba(255, 215, 0, 0.6), transparent),
+    radial-gradient(0.5px 0.5px at 90px 40px, rgba(255, 215, 0, 0.4), transparent),
+    radial-gradient(0.5px 0.5px at 130px 80px, rgba(255, 215, 0, 0.3), transparent),
+    radial-gradient(1px 1px at 160px 30px, rgba(255, 215, 0, 0.5), transparent);
+  
+  --chart-1: var(--glow-purple);
+  --chart-2: var(--glow-blue);
+  --chart-3: var(--glow-gold);
+  --chart-4: var(--glow-green);
+  --chart-5: #ec4899;
+  --radius: 1rem;
+  --sidebar: rgba(26, 10, 46, 0.9);
+  --sidebar-foreground: #e8e3ff;
+  --sidebar-primary: var(--glow-purple);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(139, 92, 246, 0.1);
+  --sidebar-accent-foreground: #e8e3ff;
+  --sidebar-border: rgba(139, 92, 246, 0.2);
+  --sidebar-ring: var(--glow-purple);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    background: var(--background-solid);
+    color: var(--foreground);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--aged-vellum-texture), var(--starfield-texture);
+    background-size: 40px 40px, 200px 100px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .mystical-bg {
+    background: var(--background);
+    min-height: 100vh;
+    position: relative;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--aged-parchment);
+      text-shadow: 
+        0 0 10px rgba(255, 215, 0, 0.8), 
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.4),
+        inset 0 0 10px rgba(255, 215, 0, 0.3);
+      letter-spacing: 0.08em;
+      filter: drop-shadow(2px 2px 4px rgba(43, 15, 62, 0.5));
+      position: relative;
+      animation: runic-glow-subtle 4s ease-in-out infinite;
+    }
+
+    h2 {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: var(--text-xl);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--aged-parchment);
+      text-shadow: 
+        0 0 8px rgba(255, 215, 0, 0.7), 
+        0 0 16px rgba(255, 215, 0, 0.5),
+        inset 0 0 8px rgba(255, 215, 0, 0.2);
+      letter-spacing: 0.06em;
+      filter: drop-shadow(1px 1px 3px rgba(43, 15, 62, 0.4));
+      position: relative;
+    }
+
+    h3 {
+      font-family: 'Cinzel', serif;
+      font-size: var(--text-lg);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--aged-parchment);
+      text-shadow: 
+        0 0 6px rgba(255, 215, 0, 0.6), 
+        0 0 12px rgba(255, 215, 0, 0.4);
+      letter-spacing: 0.04em;
+      filter: drop-shadow(1px 1px 2px rgba(43, 15, 62, 0.3));
+    }
+
+    h4 {
+      font-family: 'Cinzel', serif;
+      font-size: var(--text-base);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--aged-parchment);
+      text-shadow: 0 0 4px rgba(255, 215, 0, 0.5);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      font-family: 'Spectral', serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.7;
+      color: var(--aged-parchment);
+      text-shadow: 0 0 2px rgba(245, 238, 218, 0.3);
+    }
+
+    label {
+      font-family: 'Cinzel', serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--aged-parchment);
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 3px rgba(255, 215, 0, 0.4);
+    }
+
+    button {
+      font-family: 'Cinzel', serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+    }
+
+    input, textarea {
+      font-family: 'Spectral', serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--aged-parchment);
+    }
+  }
+}
+
+/* Royal Mystery Glow Effects */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(76, 42, 106, 0.4), 0 0 40px rgba(76, 42, 106, 0.2);
+}
+
+.glow-gold {
+  box-shadow: 
+    0 0 20px rgba(255, 215, 0, 0.4), 
+    0 0 40px rgba(255, 215, 0, 0.2),
+    0 0 60px rgba(255, 215, 0, 0.1);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(106, 90, 205, 0.3), 0 0 40px rgba(106, 90, 205, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(50, 205, 50, 0.3), 0 0 40px rgba(50, 205, 50, 0.1);
+}
+
+/* Liquid Gold Interactive Glow */
+.liquid-gold-glow {
+  box-shadow: 
+    0 0 15px rgba(255, 215, 0, 0.6), 
+    0 0 30px rgba(255, 215, 0, 0.4),
+    0 0 45px rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.liquid-gold-glow:hover {
+  box-shadow: 
+    0 0 25px rgba(255, 215, 0, 0.8), 
+    0 0 50px rgba(255, 215, 0, 0.6),
+    0 0 75px rgba(255, 215, 0, 0.4);
+}
+
+/* Mystical animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5), 0 0 60px rgba(139, 92, 246, 0.2); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes hover-tilt {
+  0% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+  100% { transform: perspective(1000px) rotateX(5deg) rotateY(5deg); }
+}
+
+@keyframes rune-glow {
+  0%, 100% { 
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes runic-glow-subtle {
+  0%, 100% { 
+    text-shadow: 
+      0 0 8px rgba(255, 215, 0, 0.7), 
+      0 0 16px rgba(255, 215, 0, 0.5),
+      inset 0 0 8px rgba(255, 215, 0, 0.2);
+  }
+  50% { 
+    text-shadow: 
+      0 0 12px rgba(255, 215, 0, 0.9), 
+      0 0 24px rgba(255, 215, 0, 0.7),
+      0 0 36px rgba(255, 215, 0, 0.4),
+      inset 0 0 12px rgba(255, 215, 0, 0.3);
+  }
+}
+
+@keyframes decipher-text {
+  0% { 
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(10px);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(1px);
+    transform: translateY(5px);
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+  }
+  100% { 
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  }
+}
+
+@keyframes particle-float {
+  0% { 
+    opacity: 0;
+    transform: translateY(0) scale(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1);
+  }
+  100% { 
+    opacity: 0;
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+@keyframes card-hover-glow {
+  0% { 
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    transform: translateY(0px);
+  }
+  100% { 
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.4), 0 0 80px rgba(255, 215, 0, 0.2);
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes input-enchant {
+  0%, 100% { 
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  }
+  50% { 
+    border-color: rgba(255, 215, 0, 0.7);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.2);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-decipher {
+  animation: decipher-text 0.8s ease-out forwards;
+}
+
+.animate-runic-glow {
+  animation: runic-glow-subtle 4s ease-in-out infinite;
+}
+
+.animate-hover-tilt:hover {
+  animation: hover-tilt 0.3s ease-out forwards;
+}
+
+.animate-rune-glow {
+  animation: rune-glow 3s ease-in-out infinite;
+}
+
+.animate-card-hover:hover {
+  animation: card-hover-glow 0.3s ease-out forwards;
+}
+
+.animate-input-enchant:focus {
+  animation: input-enchant 2s ease-in-out infinite;
+}
+
+/* Nebula background */
+.nebula-bg {
+  background: var(--background);
+  position: relative;
+}
+
+.nebula-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--nebula-gradient);
+  pointer-events: none;
+}
+
+.constellation-bg {
+  background: var(--constellation-bg);
+  background-size: 200px 100px;
+}
+
+/* Parchment texture */
+.parchment-texture {
+  background: var(--parchment-gradient);
+  position: relative;
+}
+
+.parchment-texture::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(139, 69, 19, 0.1) 2px, transparent 3px),
+    radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.1) 1px, transparent 2px);
+  background-size: 20px 20px, 15px 15px;
+  pointer-events: none;
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* SVG Filter for roughened edges */
+.roughen-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Ancient rune font for special elements */
+.font-ancient {
+  font-family: 'Uncial Antiqua', cursive;
+  letter-spacing: 0.1em;
+}
+
+/* Mystical dividers and ornaments */
+.mystical-divider {
+  position: relative;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.mystical-divider::before {
+  content: '◆ ✧ ◆';
+  font-family: 'Uncial Antiqua', cursive;
+  color: var(--liquid-gold);
+  text-shadow: 
+    0 0 12px rgba(255, 215, 0, 0.8),
+    0 0 24px rgba(255, 215, 0, 0.5);
+  animation: rune-glow 3s ease-in-out infinite;
+}
+
+.mystical-border {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(45deg, rgba(255, 215, 0, 0.6), rgba(76, 42, 106, 0.5), rgba(255, 215, 0, 0.4)) border-box;
+  border-radius: 1rem;
+}
+
+/* Enhanced glowing input fields with Liquid Gold */
+.enchanted-input {
+  background: rgba(76, 42, 106, 0.4) !important;
+  border: 2px solid rgba(255, 215, 0, 0.3) !important;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+  color: var(--aged-parchment) !important;
+}
+
+.enchanted-input:focus {
+  border-color: rgba(255, 215, 0, 0.7) !important;
+  box-shadow: 
+    0 0 20px rgba(255, 215, 0, 0.5), 
+    inset 0 0 15px rgba(255, 215, 0, 0.2),
+    0 0 40px rgba(255, 215, 0, 0.3) !important;
+  animation: input-enchant 2s ease-in-out infinite;
+}
+
+.enchanted-input::placeholder {
+  color: rgba(245, 238, 218, 0.6) !important;
+  font-style: italic;
+  text-shadow: 0 0 2px rgba(255, 215, 0, 0.3);
+}
+
+/* Floating rune button with Royal Mystery styling */
+.floating-rune-button {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal-purple) 0%, var(--deep-amethyst) 100%);
+  border: 3px solid rgba(255, 215, 0, 0.7);
+  box-shadow: 
+    0 0 30px rgba(255, 215, 0, 0.5), 
+    0 0 60px rgba(255, 215, 0, 0.3),
+    inset 0 0 20px rgba(255, 215, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 50;
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-rune-button:hover {
+  transform: scale(1.15);
+  border-color: rgba(255, 215, 0, 0.9);
+  box-shadow: 
+    0 0 50px rgba(255, 215, 0, 0.7), 
+    0 0 100px rgba(255, 215, 0, 0.5),
+    inset 0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+.floating-rune-button::before {
+  content: '✦';
+  font-family: 'Uncial Antiqua', cursive;
+  font-size: 1.8rem;
+  color: var(--liquid-gold);
+  text-shadow: 
+    0 0 15px rgba(255, 215, 0, 0.9),
+    0 0 30px rgba(255, 215, 0, 0.6);
+  animation: rune-glow 2.5s ease-in-out infinite;
+}
+
+/* Ancient ornamental patterns */
+.ancient-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.1) 2px, transparent 3px),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 2px, transparent 3px),
+    linear-gradient(45deg, transparent 40%, rgba(251, 191, 36, 0.02) 50%, transparent 60%);
+  background-size: 40px 40px, 60px 60px, 100px 100px;
+}
+
+/* Mystical card enhancements */
+.mystical-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.mystical-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mystical-card:hover::before {
+  opacity: 1;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.mystical-card:hover {
+  transform: translateY(-5px) perspective(1000px) rotateX(5deg);
+  box-shadow: 
+    0 20px 40px rgba(255, 215, 0, 0.3), 
+    0 0 60px rgba(255, 215, 0, 0.2),
+    0 0 100px rgba(255, 215, 0, 0.1);
+}
+
+/* Runic Text Effects */
+.runic-text {
+  font-family: 'Cinzel Decorative', 'Uncial Antiqua', cursive;
+  text-shadow: 
+    0 0 8px rgba(255, 215, 0, 0.7), 
+    0 0 16px rgba(255, 215, 0, 0.5);
+  letter-spacing: 0.1em;
+  filter: drop-shadow(2px 2px 4px rgba(43, 15, 62, 0.4));
+  position: relative;
+}
+
+.runic-text.animated {
+  animation: decipher-text 1.2s ease-out forwards;
+}
+
+.runic-text::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.8) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: particle-float 2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Imperfect edges effect for runic text */
+.runic-imperfect {
+  filter: 
+    drop-shadow(1px 1px 2px rgba(43, 15, 62, 0.3))
+    url(#roughen);
+}
+
+/* Aged parchment text color class */
+.text-aged-parchment {
+  color: var(--aged-parchment) !important;
+}
+
+/* Liquid gold text color class */
+.text-liquid-gold {
+  color: var(--liquid-gold) !important;
+  text-shadow: 
+    0 0 8px rgba(255, 215, 0, 0.6),
+    0 0 16px rgba(255, 215, 0, 0.4);
+}
+
+/* Enhanced magical button styles */
+.magical-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.8) 0%, rgba(218, 165, 32, 0.9) 100%);
+  border: 2px solid rgba(255, 215, 0, 0.7);
+  color: rgba(43, 15, 62, 1);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 0 20px rgba(255, 215, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.magical-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(255, 215, 0, 0.9);
+  box-shadow: 
+    0 10px 30px rgba(255, 215, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.magical-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Constellation star animation */
+@keyframes star-twinkle {
+  0%, 100% { 
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star-twinkle {
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+/* Golden ripple effect */
+@keyframes golden-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.golden-ripple {
+  animation: golden-ripple 0.6s ease-out;
+}
+
+/* Swirling energy effect */
+@keyframes swirl-energy {
+  0% {
+    transform: rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.swirl-energy {
+  animation: swirl-energy 2s ease-in-out infinite;
+}
+
+/* Throne room background */
+.throne-room-bg {
+  background: 
+    radial-gradient(ellipse at top, rgba(255, 215, 0, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse at 20% 80%, rgba(76, 42, 106, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(43, 15, 62, 0.9) 0%, rgba(26, 10, 46, 1) 100%);
+}
+
+/* Obsidian texture */
+.obsidian-texture {
+  background: 
+    linear-gradient(135deg, rgba(30, 30, 50, 0.95) 0%, rgba(40, 40, 70, 0.9) 50%, rgba(30, 30, 50, 0.95) 100%);
+  box-shadow: 
+    inset 0 2px 10px rgba(0, 0, 0, 0.3),
+    inset 0 -2px 10px rgba(255, 215, 0, 0.1);
+}
+
+/* Crystal overlay effect */
+.crystal-overlay {
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+}
+
+/* Enhanced scroll appearance */
+.ancient-scroll {
+  background: 
+    linear-gradient(135deg, rgba(245, 238, 218, 0.1) 0%, rgba(218, 165, 32, 0.05) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Golden frame effect */
+.golden-frame {
+  background: linear-gradient(45deg, 
+    rgba(255, 215, 0, 0.8) 0%, 
+    rgba(218, 165, 32, 0.9) 25%, 
+    rgba(255, 215, 0, 0.8) 50%, 
+    rgba(218, 165, 32, 0.9) 75%, 
+    rgba(255, 215, 0, 0.8) 100%
+  );
+  box-shadow: 
+    0 0 40px rgba(255, 215, 0, 0.6),
+    inset 0 0 20px rgba(218, 165, 32, 0.3),
+    0 0 80px rgba(255, 215, 0, 0.3);
+}
+
+/* Levitation effect for runic buttons */
+@keyframes levitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.levitate:hover {
+  animation: levitate 1s ease-in-out infinite;
+}
